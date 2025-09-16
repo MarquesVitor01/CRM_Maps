@@ -7,56 +7,11 @@ import { db } from "../../../global/Config/firebase/firebaseConfig";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "../Add/Components/Styles/add.css";
-
-interface ClientData {
-  numeroContrato: string;
-  valorVenda: string;
-  validade: string;
-  formaPagamento: string;
-  data: string;
-  operador: string;
-  equipe: string;
-  contrato: string;
-  razaoSocial: string;
-  cpf: string;
-  cnpj: string;
-  nomeFantasia: string;
-  enderecoComercial: string;
-  bairro: string;
-  cep: string;
-  estado: string;
-  cidade: string;
-  observacoes: string;
-  fixo: string;
-  celular: string;
-  whatsapp: string;
-  email1: string;
-  email2: string;
-  horarioFuncionamento: string;
-  responsavel: string;
-  cargo: string;
-  parcelas: string;
-  dataVencimento: string;
-  complemento: string;
-  linkGravacao: string;
-  linkGoogle: string;
-  renovacaoAutomatica: string;
-  criacao: string;
-  ctdigital: string;
-  logotipo: string;
-  anuncio: string;
-  valorParcelado: string;
-  grupo: string;
-  account: string;
-  diaData: string;
-  valorExtenso: string;
-  numeroResidencial: string;
-  equipeMsg: string;
-}
+import { Client } from "../../../global/types";
 
 export const Edit = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<ClientData | null>(null);
+  const [clientData, setClientData] = useState<Client | null>(null);
   const [tipoDocumento, setTipoDocumento] = useState<"CPF" | "CNPJ">("CPF");
   const [isRotated, setIsRotated] = useState(false);
   const [step, setStep] = useState(0);
@@ -69,7 +24,7 @@ export const Edit = () => {
           const docRef = doc(db, "vendas", id);
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
-            setClientData(docSnap.data() as ClientData);
+            setClientData(docSnap.data() as Client);
           } else {
             toast.error("Documento não encontrado");
           }
@@ -108,17 +63,17 @@ export const Edit = () => {
                     name === "valorVenda" ? value : prevData.valorVenda || "0"
                   );
                   const parcelas = parseInt(
-                    name === "parcelas" ? value : prevData.parcelas || "1"
+                    name === "parcelas"
+                      ? value
+                      : String(prevData.parcelas ?? "1")
                   );
 
                   if (!isNaN(valorVenda) && parcelas > 0) {
                     if (parcelas === 1) {
-                      // Se apenas 1 parcela, valorParcelado é igual ao valorVenda
                       return {
                         valorParcelado: Math.round(valorVenda).toString(),
                       };
                     } else {
-                      // Divide o valorVenda pelas parcelas e arredonda para inteiro
                       return {
                         valorParcelado: Math.round(
                           valorVenda / parcelas
@@ -218,7 +173,7 @@ export const Edit = () => {
             handleInputChange={handleInputChange}
           />
         );
-      
+
       default:
         return null;
     }

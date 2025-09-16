@@ -1,123 +1,128 @@
-import React, { useState } from "react";
 import "./components/Setores.css";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faClose,
   faChartLine,
   faBullhorn,
   faDollarSign,
   faMoneyBillWave,
-  faHeadset,
 } from "@fortawesome/free-solid-svg-icons";
 import { useAuth } from "../../../global/Config/context/AuthContext";
+import { Tooltip } from "react-tooltip";
 
 export const Setores = () => {
-  const [mostrarDetalhesVendas, setMostrarDetalhesVendas] = useState(false);
+  // const [mostrarDetalhesVendas, setMostrarDetalhesVendas] = useState(false);
 
-  const handleVendasClick = () => {
-    setMostrarDetalhesVendas(!mostrarDetalhesVendas);
-  };
+  // const handleVendasClick = () => {
+  //   setMostrarDetalhesVendas(!mostrarDetalhesVendas);
+  // };
 
-  const { cargo, userId } = useAuth();
-  const adminId = process.env.REACT_APP_ADMIN_USER_ID;
-  const supervisorId = "wWLmbV9TIUemmTkcMUSAQ4xGlju2";
-  const graziId = "nQwF9Uxh0lez9ETIOmP2gCgM0pf2";
+  const { cargo } = useAuth();
+
   return (
     <div className="sector-selection container-fluid">
       <h1 className="title text-center">Escolha um Setor</h1>
       <div className="sector-container row justify-content-center">
-        {(cargo === "vendas" || cargo === "supervisor" || cargo === "adm" || userId === adminId || userId === graziId) && (
-          <div className="sector col-10 col-md-4">
+        {(cargo === "vendas" || cargo === "supervisor" || cargo === "adm") && (
+          <Link
+            // onClick={handleVendasClick}
+            to="/vendas"
+            className="sector col-10 col-md-4"
+            data-tooltip-id="tooltip-vendas"
+            data-tooltip-content="Acessar setor de vendas"
+          >
             <div className="sector-content">
               <FontAwesomeIcon icon={faChartLine} className="sector-icon" />
               <h2>Vendas</h2>
               <p>Clique aqui para acessar a área de vendas.</p>
-              <Link
-                onClick={handleVendasClick}
-                className="btn-sector btn btn-primary"
-              >
-                Acessar Vendas
-              </Link>
-
-              {mostrarDetalhesVendas && (
+              <Tooltip
+                id="tooltip-vendas"
+                place="top"
+                className="custom-tooltip"
+              />
+              {/* {mostrarDetalhesVendas && (
                 <div className="overlay">
                   <div className="vendas-detalhes">
                     <button onClick={handleVendasClick} className="btn-closed">
                       <FontAwesomeIcon icon={faClose} />
                     </button>
-                    <Link to="/vendas" className="btn-sector btn btn-primary">
+                    <Link to="/vendas" className="btn btn-primary">
                       Acessar Divulgação
                     </Link>
-                    <Link
-                      to="/dashboard"
-                      className="btn-sector btn btn-primary"
-                    >
+                    <Link to="/dashboard" className=" btn btn-primary">
                       Acessar Vendas de Sites
                     </Link>
                   </div>
                 </div>
-              )}
+              )} */}
             </div>
-          </div>
-        )}
-
-        {(cargo === "posVenda" ||
-          userId === adminId ||
-          userId === supervisorId) && (
-          <div className="sector col-10 col-md-4 col-lg-3">
-            <div className="sector-content">
-              <FontAwesomeIcon icon={faHeadset} className="sector-icon" />
-              <h2>Pós Venda</h2>
-              <p>Clique aqui para verificar o pós venda.</p>
-              <Link to="/pos-venda" className="btn-sector btn btn-primary">
-                Verificar Pós Venda
-              </Link>
-            </div>
-          </div>
+          </Link>
         )}
 
         {(cargo === "marketing" ||
-          userId === adminId ||
-          userId === supervisorId) && (
-          <div className="sector col-10 col-md-4 col-lg-3">
+          cargo === "supervisor" ||
+          cargo === "adm") && (
+          <Link
+            to="/marketing"
+            className="sector col-10 col-md-4 col-lg-3"
+            data-tooltip-id="tooltip-marketing"
+            data-tooltip-content="Acessar setor de marketing"
+          >
             <div className="sector-content">
               <FontAwesomeIcon icon={faBullhorn} className="sector-icon" />
               <h2>Marketing</h2>
               <p>Clique aqui para ter uma visão do marketing.</p>
-              <Link to="/novomarketing" className="btn-sector btn btn-primary">
-                Visão do Marketing
-              </Link>
+              <Tooltip
+                id="tooltip-marketing"
+                place="top"
+                className="custom-tooltip"
+              />
             </div>
-          </div>
+          </Link>
         )}
 
-        {(cargo === "financeiro" || userId === adminId) && (
-          <div className="sector col-10 col-md-4 col-lg-3">
+        {(cargo === "financeiro" || cargo === "adm") && (
+          <Link
+            to="/financeiro"
+            className="sector col-10 col-md-4 col-lg-3"
+            data-tooltip-id="tooltip-financeiro"
+            data-tooltip-content="Acessar setor do financeiro"
+          >
             <div className="sector-content">
               <FontAwesomeIcon icon={faDollarSign} className="sector-icon" />
               <h2>Financeiro</h2>
               <p>Clique aqui para ver a situação financeira.</p>
-              <Link to="/financeiro" className="btn-sector btn btn-primary">
-                Ver Situação Financeira
-              </Link>
+
+              <Tooltip
+                id="tooltip-financeiro"
+                place="top"
+                className="custom-tooltip"
+              />
             </div>
-          </div>
+          </Link>
         )}
 
         {(cargo === "cobranca" ||
-          userId === adminId ||
-          userId === supervisorId) && (
-          <div className="sector col-10 col-md-4 col-lg-3">
+          cargo === "supervisor" ||
+          cargo === "adm") && (
+          <Link
+            to="/cobranca"
+            className="sector col-10 col-md-4 col-lg-3"
+            data-tooltip-id="tooltip-cobranca"
+            data-tooltip-content="Acessar setor do cobrança"
+          >
             <div className="sector-content">
               <FontAwesomeIcon icon={faMoneyBillWave} className="sector-icon" />
               <h2>Cobrança</h2>
-              <p>Clique aqui para monitorar a cobrança.</p>
-              <Link to="/cobranca" className="btn-sector btn btn-primary">
-                Monitorar Cobrança
-              </Link>
+              <p>Clique aqui para entender e monitorar a cobrança.</p>
+
+              <Tooltip
+                id="tooltip-cobranca"
+                place="top"
+                className="custom-tooltip"
+              />
             </div>
-          </div>
+          </Link>
         )}
       </div>
     </div>

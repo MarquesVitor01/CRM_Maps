@@ -1,46 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "../styles.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLeftLong } from "@fortawesome/free-solid-svg-icons";
 import { useParams } from "react-router-dom";
-import { doc, getDoc} from "firebase/firestore";
-import { db } from "../../../global/Config/firebase/firebaseConfig";
 import axios from "axios";
+import { useClientData } from "../../../global/hooks/useClientData";
 
 export const MsgMonitoria: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchClientData = async () => {
-      try {
-        if (id) {
-          const docRef = doc(db, "vendas", id);
-          const docSnap = await getDoc(docRef);
-
-          if (docSnap.exists()) {
-            setClientData(docSnap.data());
-          } else {
-            console.log("Não encontrado");
-          }
-        }
-      } catch (error) {
-        console.error("Erro ao buscar os dados do cliente: ", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchClientData();
-  }, [id]);
+  const { clientData, loading } = useClientData(id);
 
   const sairFicha = () => {
     window.history.back();
   };
 
   const formatValor = (value: string | number | undefined): string => {
-    if (!value) return "0,00"; // Retorna um valor padrão caso seja undefined ou null
+    if (!value) return "0,00"; 
     const num =
       typeof value === "number" ? value.toFixed(2) : value.replace(/\D/g, "");
     return num.replace(/(\d)(\d{2})$/, "$1,$2");
@@ -48,9 +23,9 @@ export const MsgMonitoria: React.FC = () => {
 
   const formatDateToBrazilian = (dateString: string) => {
     const date = new Date(dateString);
-    date.setHours(date.getHours() + 3); 
+    date.setHours(date.getHours() + 3);
     const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0"); 
+    const month = String(date.getMonth() + 1).padStart(2, "0");
     const year = date.getFullYear();
     return `${day}/${month}/${year}`;
   };
@@ -268,29 +243,6 @@ Em caso de dúvidas, estou a disposição ou entre em contato com a central de a
       alert("Ocorreu um erro ao enviar a mensagem.");
     }
   };
-
-  // const MsgLink = async () => {
-  //   try {
-  //     const celularComCodigo = `55${clientData.celular.replace(/^55/, "")}`;
-
-  //     const response = await axios.post(
-  //       "https://crm-plataform-app-6t3u.vercel.app/api/enviar-texto-vendas",
-  //       {
-  //         phone: celularComCodigo,
-  //         message: `https://youtube.com/shorts/_EgS6OVUgEA`,
-  //       }
-  //     );
-
-  //     if (response.data.success) {
-  //       alert("Mensagem enviada com sucesso!");
-  //     } else {
-  //       alert("Falha ao enviar a mensagem.");
-  //     }
-  //   } catch (error) {
-  //     console.error("Erro ao enviar mensagem:", error);
-  //     alert("Ocorreu um erro ao enviar a mensagem.");
-  //   }
-  // };
 
   if (loading) {
     return <p>Carregando...</p>;

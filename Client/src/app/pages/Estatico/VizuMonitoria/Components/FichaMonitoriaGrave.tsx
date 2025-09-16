@@ -1,17 +1,9 @@
 import React from "react";
+import { Client } from "../../../../global/types";
 
-interface InfoMonitoria {
-  googleInfoYes: boolean;
-  googleInfoNo: boolean;
-  discountWithoutAuthorizationYes: boolean;
-  discountWithoutAuthorizationNo: boolean;
-  vencimentoYes: boolean;
-  vencimentoNo: boolean;
-  observation: string;
-}
 
-interface InfoMonitoriaProps {
-  form: InfoMonitoria;
+interface ClientProps {
+  form: Client;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
 }
 
@@ -20,26 +12,26 @@ const questions = [
     label: "Informa que somos da Google?",
     yesId: "googleInfoYes",
     noId: "googleInfoNo",
-    yesChecked: (form: InfoMonitoria) => form.googleInfoYes,
-    noChecked: (form: InfoMonitoria) => form.googleInfoNo,
+    yesChecked: (form: Client) => form.googleInfoYes,
+    noChecked: (form: Client) => form.googleInfoNo,
   },
   {
     label: "Vendas sem compromisso?",
     yesId: "discountWithoutAuthorizationYes",
     noId: "discountWithoutAuthorizationNo",
-    yesChecked: (form: InfoMonitoria) => form.discountWithoutAuthorizationYes,
-    noChecked: (form: InfoMonitoria) => form.discountWithoutAuthorizationNo,
+    yesChecked: (form: Client) => form.discountWithoutAuthorizationYes,
+    noChecked: (form: Client) => form.discountWithoutAuthorizationNo,
   },
   {
     label: "Informa uma data de vencimento e preenche outra na ficha?",
     yesId: "vencimentoYes",
     noId: "vencimentoNo",
-    yesChecked: (form: InfoMonitoria) => form.vencimentoYes,
-    noChecked: (form: InfoMonitoria) => form.vencimentoNo,
+    yesChecked: (form: Client) => form.vencimentoYes,
+    noChecked: (form: Client) => form.vencimentoNo,
   },
 ];
 
-export const FichaMonitoriaGrave: React.FC<InfoMonitoriaProps> = ({
+export const FichaMonitoriaGrave: React.FC<ClientProps> = ({
   form,
   handleInputChange,
 }) => {

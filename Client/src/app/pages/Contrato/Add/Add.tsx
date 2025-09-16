@@ -66,7 +66,7 @@ export const Add = () => {
     logotipo: "",
     anuncio: "",
     grupo: "",
-    parcelaRecorrente: "1990",
+    parcelaRecorrente: "3990",
     diaData: "",
     valorExtenso: "",
     monitoriaConcluidaYes: false,

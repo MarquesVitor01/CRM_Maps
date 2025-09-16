@@ -1,19 +1,11 @@
 import React from "react";
+import { Client } from "../../../../global/types";
 // import { QRCodeSVG } from "qrcode.react";
 
-interface InfoConfirmacao {
-  monitoriaConcluidaYes: boolean;
-  monitoriaConcluidaNo: boolean;
-  observacaoYes: boolean;
-  observacaoNo: boolean;
-  nomeMonitor: string;
-  // qrcodeText: string;
-  linkGravacao: string;
-  imagemUrl?: string;
-}
 
-interface InfoConfirmacaoProps {
-  form: InfoConfirmacao | null;
+
+interface ClientProps {
+  form: Client | null;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleImageUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -23,19 +15,19 @@ const questions = [
     label: "Confirma que realizou a auditoria?",
     yesId: "monitoriaConcluidaYes",
     noId: "monitoriaConcluidaNo",
-    yesChecked: (form: InfoConfirmacao) => form.monitoriaConcluidaYes,
-    noChecked: (form: InfoConfirmacao) => form.monitoriaConcluidaNo,
+    yesChecked: (form: Client) => form.monitoriaConcluidaYes,
+    noChecked: (form: Client) => form.monitoriaConcluidaNo,
   },
   {
     label: "A venda precisa ser refeita ou tem muitos problemas?",
     yesId: "observacaoYes",
     noId: "observacaoNo",
-    yesChecked: (form: InfoConfirmacao) => form.observacaoYes,
-    noChecked: (form: InfoConfirmacao) => form.observacaoNo,
+    yesChecked: (form: Client) => form.observacaoYes,
+    noChecked: (form: Client) => form.observacaoNo,
   },
 ];
 
-export const FichaMonitoriaConfirmacao: React.FC<InfoConfirmacaoProps> = ({
+export const FichaMonitoriaConfirmacao: React.FC<ClientProps> = ({
   form,
   handleInputChange,
   handleImageUpload,

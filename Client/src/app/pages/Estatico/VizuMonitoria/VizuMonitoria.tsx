@@ -10,42 +10,12 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage as firebaseStorage } from "../../../global/Config/firebase/firebaseConfig";
 import ConfirmModal from "../../Fichas/components/ConfirmModal";
-interface ClientData {
-  googleInfoYes: boolean;
-  googleInfoNo: boolean;
-  discountWithoutAuthorizationYes: boolean;
-  discountWithoutAuthorizationNo: boolean;
-  vencimentoYes: boolean;
-  vencimentoNo: boolean;
-  observation: string;
-  nameInfoYes: boolean;
-  nameInfoNo: boolean;
-  mapsInfoYes: boolean;
-  mapsInfoNo: boolean;
-  infosYes: boolean;
-  infosNo: boolean;
-  optionsBuyYes: boolean;
-  optionsBuyNo: boolean;
-  confirmacaoYes: boolean;
-  confirmacaoNo: boolean;
-  nomeAutorizanteYes: boolean;
-  nomeAutorizanteNo: boolean;
-  nameClientYes: boolean;
-  nameClientNo: boolean;
-  valorDataYes: boolean;
-  valorDataNo: boolean;
-  monitoriaConcluidaYes: boolean;
-  monitoriaConcluidaNo: boolean;
-  observacaoYes: boolean;
-  observacaoNo: boolean;
-  nomeMonitor: string;
-  linkGravacao: string;
-  // qrcodeText: string;
-}
+import { Client } from "../../../global/types";
+
 
 export const VizuMonitoria: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<ClientData | null>(null);
+  const [clientData, setClientData] = useState<Client | null>(null);
   const [step, setStep] = useState(0);
   const [showModalConfirmAdd, setShowModalConfirmAdd] = useState(false);
   const [, setPendingMarketingCopy] = useState(false);
@@ -60,7 +30,7 @@ export const VizuMonitoria: React.FC = () => {
           const docSnap = await getDoc(docRef);
 
           if (docSnap.exists()) {
-            setClientData(docSnap.data() as ClientData);
+            setClientData(docSnap.data() as Client);
           } else {
             console.log("Cliente não encontrado.");
           }
@@ -82,7 +52,7 @@ export const VizuMonitoria: React.FC = () => {
 
     setClientData((prevData) => {
       if (prevData) {
-        const updatedData: ClientData = {
+        const updatedData: Client = {
           ...prevData,
           [id]: type === "checkbox" ? checked : value,
         };

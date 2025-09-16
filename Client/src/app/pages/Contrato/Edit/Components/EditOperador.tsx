@@ -1,30 +1,9 @@
 import React from "react";
 import { Header } from "../../Add/Components/Header";
-
-interface VendaData {
-  numeroContrato: string;
-  valorVenda: string;
-  validade: string;
-  formaPagamento: string;
-  data: string;
-  operador: string;
-  equipeMsg: string;
-  equipe: string;
-  contrato: string;
-  dataVencimento: string;
-  parcelas: string;
-  valorParcelado: string;
-  grupo: string;
-  account: string;
-  diaData: string;
-  valorExtenso: string;
-  responsavel: string;
-  renovacaoAutomatica: string;
-  cargo: string;
-}
+import { Client } from "../../../../global/types";
 
 interface EditOperadorProps {
-  form: VendaData | null;
+  form: Client | null;
   handleInputChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => void;
@@ -181,13 +160,15 @@ export const EditOperador: React.FC<EditOperadorProps> = ({
         id="validade"
         label="Tipo de validade"
         name="validade"
-        value={form.validade}
+        value={form.validade || ""}
         onChange={handleInputChange}
         options={[
           { value: "Cancelamento", label: "Cancelamento" },
           { value: "Mensal", label: "Mensal" },
+          { value: "Bimestral", label: "Bimestral" },
           { value: "Trimestral", label: "Trimestral" },
           { value: "Semestral", label: "Semestral" },
+          { value: "gestao_ads", label: "Gestão ADS" },
           { value: "Anual", label: "Anual" },
         ]}
       />
@@ -232,7 +213,7 @@ export const EditOperador: React.FC<EditOperadorProps> = ({
         id="validade"
         label="Parcelas"
         name="parcelas"
-        value={form.parcelas}
+        value={form.parcelas !== undefined ? String(form.parcelas) : ""}
         onChange={handleInputChange}
         options={parcelaOptions}
       />
@@ -253,14 +234,14 @@ export const EditOperador: React.FC<EditOperadorProps> = ({
         label="Nome do Responsável"
         name="responsavel"
         value={form.responsavel}
-        onChange={handleDocumentChange}
+        onChange={handleInputChange}
       />
       <InputField
         id="cargo"
         label="Cargo do Responsável"
         name="cargo"
         value={form.cargo}
-        onChange={handleDocumentChange}
+        onChange={handleInputChange}
       />
       <InputField
         id="valorParcelado"
@@ -270,32 +251,31 @@ export const EditOperador: React.FC<EditOperadorProps> = ({
         onChange={handleDocumentChange}
       />
 
-
-      <InputField
+      {/* <InputField
         id="operador"
         label="Operador"
         name="operador"
         value={form.operador}
         onChange={handleInputChange}
         readOnly
-      />
-      <InputField
+      /> */}
+      {/* <InputField
         id="equipeMsg"
         label="equipeMsg"
         name="equipeMsg"
         value={form.equipeMsg}
         onChange={handleInputChange}
         readOnly
-      />
-
+      /> */}
+      {/* 
       <SelectField
         id="account"
         label="Grupo"
         name="account"
-        value={form.account}
+        value={form.account || ""}
         onChange={handleInputChange}
         options={[{ value: "equipe_marcio", label: "Equipe do Márcio/Kaio" }]}
-      />
+      /> */}
 
       {form.contrato === "Recorencia" && (
         <div className="form-group mb-3 col-md-4">
@@ -315,6 +295,9 @@ export const EditOperador: React.FC<EditOperadorProps> = ({
             </option>
             <option value="Cento e Quarenta e Nove Reais e Noventa Centavos">
               Cento e Quarenta e Nove Reais e Noventa Centavos
+            </option>
+            <option value="Noventa e Nove Reais e Noventa Centavos">
+              Noventa e Nove Reais e Noventa Centavos
             </option>
           </select>
         </div>

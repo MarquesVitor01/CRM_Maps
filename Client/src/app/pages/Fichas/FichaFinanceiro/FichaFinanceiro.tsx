@@ -90,7 +90,10 @@ export const FichaFinanceiro: React.FC = () => {
 
               <p>
                 <strong>Valor Pago:</strong>{" "}
-                {clientData.valorPago || "Não informado"}
+                {clientData.valorPago ? `R$ ${(Number(clientData.valorPago) / 100)
+                      .toFixed(2)
+                      .replace(".", ",")}`
+                  : "Não informado"}
               </p>
 
               {clientData.operadorSelecionado && clientData.acordo && (

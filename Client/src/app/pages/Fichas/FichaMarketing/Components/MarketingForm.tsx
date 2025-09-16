@@ -19,6 +19,8 @@ interface MarketingForm {
   endereco: boolean;
   redeSocial: string;
   semRedeSocial: boolean;
+  interacao: "sim" | "nao";
+  servicosEnviados: "sim" | "nao";
 }
 
 interface MarketingFormProps {
@@ -49,6 +51,8 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
     endereco: false,
     redeSocial: "",
     semRedeSocial: false,
+    interacao: "nao",
+    servicosEnviados: "nao"
   });
 
   useEffect(() => {
@@ -80,7 +84,7 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
         <h5 className="mb-2">Checklist de Itens de Marketing</h5>
         <table className="table table-bordered">
           <tbody>
-            <tr>
+            {/* <tr>
               <td>Carta de Apresentação</td>
               <td>
                 <div className="form-check">
@@ -100,8 +104,8 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                   </label>
                 </div>
               </td>
-            </tr>
-            <tr>
+            </tr> */}
+            {/* <tr>
               <td>Certificado</td>
               <td>
                 <div className="form-check">
@@ -118,6 +122,34 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                   </label>
                 </div>
               </td>
+            </tr> */}
+            <tr>
+              <td>Serviços enviados</td>
+              <td>
+                <select
+                  name="logotipo"
+                  className="form-select"
+                  value={form.logotipo}
+                  onChange={handleInputChange}
+                >
+                  <option value="nao">Não</option>
+                  <option value="sim">Sim</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td>Teve interação</td>
+              <td>
+                <select
+                  name="servicosEnviados"
+                  className="form-select"
+                  value={form.servicosEnviados}
+                  onChange={handleInputChange}
+                >
+                  <option value="nao">Não</option>
+                  <option value="sim">Sim</option>
+                </select>
+              </td>
             </tr>
             <tr>
               <td>Email do Domínio da página</td>
@@ -131,7 +163,7 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                 />
               </td>
             </tr>
-            <tr>
+            {/* <tr>
               <td>Fotos Adicionadas</td>
               <td>
                 <div className="form-check">
@@ -151,7 +183,7 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                   </label>
                 </div>
               </td>
-            </tr>
+            </tr> */}
             <tr>
               <td>Logotipo</td>
               <td>
@@ -167,7 +199,7 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                 </select>
               </td>
             </tr>
-            <tr>
+            {/* <tr>
               <td>Telefone</td>
               <td>
                 <div className="form-check">
@@ -184,8 +216,8 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                   </label>
                 </div>
               </td>
-            </tr>
-            <tr>
+            </tr> */}
+            {/* <tr>
               <td>Endereço</td>
               <td>
                 <div className="form-check">
@@ -202,7 +234,7 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
                   </label>
                 </div>
               </td>
-            </tr>
+            </tr> */}
             <tr>
               <td>Link de Rede Social</td>
               <td>
@@ -235,7 +267,6 @@ export const MarketingForm: React.FC<MarketingFormProps> = ({
 
       <div className="card col-md-6">
         <h5 className="mb-3">Informações de Marketing</h5>
-
         <div className="mb-2">
           <label>Link da Arte Personalizada</label>
           <input

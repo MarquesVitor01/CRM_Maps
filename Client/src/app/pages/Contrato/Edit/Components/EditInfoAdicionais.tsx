@@ -1,19 +1,9 @@
 import React from 'react';
-import { QRCodeSVG } from 'qrcode.react';
+import { Client } from '../../../../global/types';
 
-interface VendaData {
-  observacoes: string;
-  // qrcodeText: string;
-  linkGravacao: string;
-  renovacaoAutomatica: string;
-  criacao: string;
-  ctdigital: string;
-  logotipo: string;
-  anuncio: string;
-}
 
 interface EditInfoAdicionaisProps {
-  form: VendaData | null;
+  form: Client | null;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => void;
 }
 
@@ -216,14 +206,6 @@ export const EditInfoAdicionais: React.FC<EditInfoAdicionaisProps> = ({ form, ha
         onChange={handleInputChange}
         placeholder="Digite o texto para gerar o Link"
       />
-
-      {/* {form.qrcodeText && (
-        <div className="mt-3">
-          <h5>QR Code:</h5>
-          <QRCodeSVG value={form.qrcodeText} size={128} />
-        </div>
-      )} */}
-
     </div>
   );
 };

@@ -55,7 +55,6 @@ export const FichaCancelamento: React.FC = () => {
     window.history.back();
   };
 
-
   if (loading) {
     return <p>Carregando...</p>;
   }
@@ -101,6 +100,9 @@ export const FichaCancelamento: React.FC = () => {
                 </p>
                 <p>
                   <strong>Observações:</strong> {clientData.observacoes}
+                </p>
+                <p>
+                  <strong>Excluido por:</strong> {clientData.excluidoPor}
                 </p>
               </div>
             </div>

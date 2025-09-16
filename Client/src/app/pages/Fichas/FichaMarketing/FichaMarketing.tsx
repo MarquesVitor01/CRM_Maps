@@ -5,12 +5,9 @@ import "./Styles/FichaMarketing.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLeftLong } from "@fortawesome/free-solid-svg-icons";
 import { useParams } from "react-router-dom";
-import {
-  doc,
-  getDoc,
-  updateDoc,
-} from "firebase/firestore";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { db } from "../../../global/Config/firebase/firebaseConfig";
+import { formatDateToBrazilian } from "../../../global/utils/formatters";
 
 export const FichaMarketing: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -48,8 +45,7 @@ export const FichaMarketing: React.FC = () => {
         await updateDoc(docRef, data);
         setClientData(data);
         console.log("Dados atualizados com sucesso!");
-        navigate("/novomarketing");
-
+        navigate("/marketing");
       }
     } catch (error) {
       console.error("Erro ao atualizar os dados de marketing: ", error);
@@ -65,7 +61,7 @@ export const FichaMarketing: React.FC = () => {
 
   return (
     clientData && (
-      <div className="fichaMarketing">
+      <div className="ficha-marketing">
         <div className="container">
           <button
             className="btn btn-danger btn-sair-marketing"
@@ -98,6 +94,9 @@ export const FichaMarketing: React.FC = () => {
                 </p>
                 <p>
                   <strong>Valor da Venda:</strong> {clientData.valorVenda}
+                </p>
+                <p>
+                  <strong>Data da Venda:</strong> {formatDateToBrazilian(clientData.dataVencimento)}
                 </p>
                 <p>
                   <strong>Vencimento:</strong> {clientData.dataVencimento}

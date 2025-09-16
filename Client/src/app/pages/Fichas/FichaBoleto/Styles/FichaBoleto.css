@@ -4,10 +4,11 @@
   left: 20px;
 }
 
-.fichaBoleto {
+.ficha-boleto{
   background: linear-gradient(150deg, #494ba7 50%, #25bfb2 50%);
+  min-height: 100vh;
   height: max-content;
-  padding: 200px;
+  padding: 50px;
 }
 
 .box-boleto {

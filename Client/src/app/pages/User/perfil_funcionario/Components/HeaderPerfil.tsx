@@ -10,7 +10,6 @@ interface HeaderPerfilProps {
 }
 
 const HeaderPerfilComponent: React.FC<HeaderPerfilProps> = ({ nome, avatar, cargo, email }) => {
-  // Só loga quando cargo mudar
   useEffect(() => {
     console.log("Cargo atualizado no HeaderPerfil:", cargo);
   }, [cargo]);
@@ -31,5 +30,4 @@ const HeaderPerfilComponent: React.FC<HeaderPerfilProps> = ({ nome, avatar, carg
   );
 };
 
-// React.memo evita re-render se props não mudarem
 export default React.memo(HeaderPerfilComponent);

@@ -2,34 +2,10 @@ import { faSync } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useState, useEffect } from "react";
 import { Header } from "../../Add/Components/Header";
-
-interface VendaData {
-  razaoSocial: string;
-  cpf: string;
-  cnpj: string;
-  nomeFantasia: string;
-  enderecoComercial: string;
-  bairro: string;
-  cep: string;
-  estado: string;
-  cidade: string;
-  observacoes: string;
-  fixo: string;
-  celular: string;
-  whatsapp: string;
-  email1: string;
-  email2: string;
-  horarioFuncionamento: string;
-  responsavel: string;
-  cargo: string;
-  linkGoogle: string;
-  numeroResidencial: string;
-  complemento: string;
-  numeroContrato: string;
-}
+import { Client } from "../../../../global/types";
 
 interface EditEmpresaFormProps {
-  form: VendaData | null;
+  form: Client | null;
   handleInputChange: (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -206,7 +182,7 @@ export const EditEmpresa: React.FC<EditEmpresaFormProps> = ({
           />
           <button
             type="button"
-            className="btn btn-outline-secondary bg-white"
+            className="btn-troca"
             onClick={handleToggleDocumento}
           >
             <FontAwesomeIcon
@@ -220,7 +196,7 @@ export const EditEmpresa: React.FC<EditEmpresaFormProps> = ({
         id="razaoSocial"
         label="Razão Social"
         name="razaoSocial"
-        value={form.razaoSocial}
+        value={form.razaoSocial || ""}
         onChange={handleInputChange}
         placeholder="Insira a razão social"
       />
@@ -309,7 +285,7 @@ export const EditEmpresa: React.FC<EditEmpresaFormProps> = ({
         id="fixo"
         label="Telefone Fixo"
         name="fixo"
-        value={form.fixo}
+        value={form.fixo || ""}
         onChange={handleInputChange}
         placeholder="Insira o telefone fixo"
       />
@@ -317,7 +293,7 @@ export const EditEmpresa: React.FC<EditEmpresaFormProps> = ({
         id="celular"
         label="Celular"
         name="celular"
-        value={form.celular}
+        value={form.celular || ""}
         onChange={handleInputChange}
         placeholder="Insira o celular"
       />
@@ -325,7 +301,7 @@ export const EditEmpresa: React.FC<EditEmpresaFormProps> = ({
         id="whatsapp"
         label="Whatsapp Comercial"
         name="whatsapp"
-        value={form.whatsapp}
+        value={form.whatsapp || ""}
         onChange={handleInputChange}
         placeholder="Insira o whatsapp comercial"
       />

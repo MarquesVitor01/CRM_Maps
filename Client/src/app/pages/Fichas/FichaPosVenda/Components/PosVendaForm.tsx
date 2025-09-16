@@ -5,7 +5,6 @@ interface posVendaForm {
   posVendaConcuida: boolean;
 }
 
-
 interface posVendaFormProps {
   form: posVendaForm | null;
   onSubmit: (data: posVendaForm) => void;
@@ -46,19 +45,6 @@ export const MarketingForm: React.FC<posVendaFormProps> = ({
   return (
     <form className="card p-4 mb-4" onSubmit={handleSubmit}>
       <h2 className="text-center">Informações de Pós Venda</h2>
-
-      {/* <div className="form-group mb-3">
-        <label htmlFor="contratoAssinado">Link do contrato assinado: </label>
-        <input
-          type="text"
-          id="contratoAssinado"
-          className="form-control"
-          name="contratoAssinado"
-          value={form.contratoAssinado}
-          onChange={handleInputChange}
-          required
-        />
-      </div> */}
 
       <label>Serviços Concluídos?</label>
       <div className="form-check">

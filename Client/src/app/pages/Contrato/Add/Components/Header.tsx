@@ -8,9 +8,9 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ title, img }) => {
   return (
     <div className="title-contrato">
-        <img src="/img/logo-header-adicao.png" className="logotipo-adicao" alt="Logotipo Header Adição" />
+        {/* <img src="/img/logo-header-adicao.png" className="logotipo-adicao" alt="Logotipo Header Adição" /> */}
       <h2>{title}</h2>
-      <img className="img-header" src={img} alt="Imagem do Header adição" />
+      {/* <img className="img-header" src={img} alt="Imagem do Header adição" /> */}
     </div>
   );
 };

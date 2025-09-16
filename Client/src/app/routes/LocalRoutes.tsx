@@ -3,8 +3,6 @@ import { Navbar } from "../global/Components/navbar/navbar";
 import { AuthProvider } from "../global/Config/context/AuthContext";
 import PrivateRoute from "./PrivatesRoute";
 import {
-  Vendas,
-  Monitoria,
   FichaMonitoria,
   FichaMarketing,
   FichaFinanceiro,
@@ -27,15 +25,17 @@ import { Setores } from "../pages/User/setores/setores";
 import { Perfil } from "../pages/User/perfil_funcionario/perfil";
 import { Relatorio } from "../pages/User/Relatório/Relatorio";
 import { Cancelados } from "../pages/dashboard/cancelados/Cancelados";
-import { NovoMkt } from "../pages/dashboard/novo_mkt/NovoMkt";
-import { Analise } from "../pages/dashboard/analise/Analise";
+import { Marketing } from "../pages/dashboard/marketing/Marketing";
+import { Monitoria } from "../pages/dashboard/monitoria/Monitoria";
+import { Vendas } from "../pages/dashboard/vendas/Vendas";
 import { Financeiro } from "../pages/dashboard/financeiro/Financeiro";
 import { Cobranca } from "../pages/dashboard/cobranca/Cobranca";
-
+import { SidebarProvider } from "./SidebarContext";
 
 export const LocalRoutes: React.FC = () => {
   return (
     <AuthProvider>
+      <SidebarProvider>
       <BrowserRouter>
         <NavbarWrapper />
         <Routes>
@@ -45,10 +45,9 @@ export const LocalRoutes: React.FC = () => {
           <Route path="/vendas" element={<PrivateRoute element={<Vendas />}/>} />
           <Route path="/cancelados" element={<PrivateRoute element={<Cancelados />} />} />
           <Route path="/monitoria" element={<PrivateRoute element={<Monitoria />} />} />
-          <Route path="/novomarketing" element={<PrivateRoute element={<NovoMkt />} />} />
-          <Route path="/analises" element={<PrivateRoute element={<Analise />} />} />
+          <Route path="/marketing" element={<PrivateRoute element={<Marketing />} />} />
           <Route path="/financeiro" element={<PrivateRoute element={<Financeiro />} />} />
-          <Route path="/cobranca" element={<PrivateRoute element={<Cobranca />} requiredCargo="cobranca" />} />
+          <Route path="/cobranca" element={<PrivateRoute element={<Cobranca />}  />} />
           <Route path="/relatorio" element={<PrivateRoute element={<Relatorio />} />} />
           <Route path="/add" element={<PrivateRoute element={<Add />} />} />
           <Route path="/contrato/:id" element={<PrivateRoute element={<See />} />} />
@@ -69,13 +68,14 @@ export const LocalRoutes: React.FC = () => {
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </BrowserRouter>
+      </SidebarProvider>
     </AuthProvider>
   );
 };
 
 const NavbarWrapper: React.FC = () => {
   const location = useLocation();
-  const showNavbarRoutes = ["/vendas", "/monitoria", "/marketing", "/financeiro", "/cobranca", "/cancelados", "/pos-venda", "/analises", "/novomarketing"];
+  const showNavbarRoutes = ["/vendas", "/monitoria", "/financeiro", "/cobranca", "/cancelados", "/pos-venda", "/analises", "/marketing"];
 
   return showNavbarRoutes.includes(location.pathname) ? <Navbar /> : null;
 };

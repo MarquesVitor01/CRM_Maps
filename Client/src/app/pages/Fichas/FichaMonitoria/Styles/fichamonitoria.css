@@ -3,13 +3,11 @@
   height: 100vh; /* altura única da tela */
   width: 100%;
   padding: 40px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   overflow-y: auto; /* rolagem caso passe da tela */
-  box-sizing: border-box;
 }
 .auditoria-bg {
   padding: 30px;
@@ -188,3 +186,7 @@
 .btn-boleto-auditoria:hover {
   background: linear-gradient(150deg, #823f0e, #cf6718);
 }
+
+ .btn-sms{
+  cursor: not-allowed!important;
+ }

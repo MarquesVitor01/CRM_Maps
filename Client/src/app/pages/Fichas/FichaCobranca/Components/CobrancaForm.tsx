@@ -1,12 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ListaDeParcelas from "./ListaDeParcelas";
-
-interface Parcela {
-  valor: string;
-  dataVencimento: string;
-  valorPago?: string;
-  dataPagamento?: string;
-}
+import { Parcela } from "../../../../global/types";
 
 interface Form {
   acordo: string;

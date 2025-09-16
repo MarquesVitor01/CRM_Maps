@@ -8,7 +8,7 @@ interface OperadorProps {
     dataVencimento: string;
     operador: string;
     equipeMsg: string;
-    equipeSupervisor:string;
+    equipeSupervisor: string;
     equipe: string;
     validade: string;
     parcelas: string;
@@ -68,13 +68,13 @@ export const Operador: React.FC<OperadorProps> = ({
       }
     }
 
-    handleInputChange(e); 
+    handleInputChange(e);
   };
 
   const extractDayFromDate = (dataVencimento: string): string => {
     if (!dataVencimento) return "";
-    const [day] = dataVencimento.split("-");
-    return day || "";
+    const parts = dataVencimento.split("-");
+    return parts[2] || "";
   };
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -133,8 +133,10 @@ export const Operador: React.FC<OperadorProps> = ({
           <option value="">Selecione uma opção</option>
           <option value="Cancelamento">Cancelamento</option>
           <option value="Mensal">Mensal</option>
+          <option value="Bimestral">Bimestral</option>
           <option value="Trimestral">Trimestral</option>
           <option value="Semestral">Semestral</option>
+          <option value="gestao_ads">Gestão ADS</option>
           <option value="Anual">Anual</option>
         </select>
       </div>
@@ -213,7 +215,7 @@ export const Operador: React.FC<OperadorProps> = ({
           onChange={handleInputChange}
         >
           {Array.from({
-            length: form.formaPagamento === "Boleto" ? 2 : 12,
+            length: form.formaPagamento === "Boleto" ? 12 : 12,
           }).map((_, index) => {
             const parcela = index + 1;
             return (
@@ -288,6 +290,9 @@ export const Operador: React.FC<OperadorProps> = ({
             <option value="Cento e Quarenta e Nove Reais e Noventa Centavos">
               Cento e Quarenta e Nove Reais e Noventa Centavos
             </option>
+            <option value="Noventa e Nove Reais e Noventa Centavos">
+              Noventa e Nove Reais e Noventa Centavos
+            </option>
           </select>
         </div>
       )}
@@ -322,7 +327,7 @@ export const Operador: React.FC<OperadorProps> = ({
           readOnly
         />
       </div>
-      <div className="form-group mb-3 col-md-4">
+      {/* <div className="form-group mb-3 col-md-4">
         <label htmlFor="equipeMsg">equipeMsg</label>
         <input
           type="text"
@@ -334,7 +339,7 @@ export const Operador: React.FC<OperadorProps> = ({
           readOnly
         />
       </div>
-            <div className="form-group mb-3 col-md-4">
+      <div className="form-group mb-3 col-md-4">
         <label htmlFor="equipeSupervisor">equipeSupervisor</label>
         <input
           type="text"
@@ -345,7 +350,7 @@ export const Operador: React.FC<OperadorProps> = ({
           onChange={handleInputChange}
           readOnly
         />
-      </div>
+      </div> */}
       <div className="form-group mb-3">
         <label htmlFor="observacoes" className="form-label text-white">
           Observações

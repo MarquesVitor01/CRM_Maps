@@ -1,16 +1,15 @@
 import React, { useState } from "react";
-import { HeaderDash } from "./components/header-dash";
-import "../styles.css";
-import { ListDashboard } from "./components/list-dashboard";
+import "../components/styles.css";
+import { ListDashboard } from "./components/ListDashboard";
+import { useSidebar } from "../../../routes/SidebarContext";
 
 export const Cancelados = () => {
-  const [totalCancelados, setTotalCancelados] = useState(0);
-
+  const [, setTotalCancelados] = useState(0);
+  const { isOpen } = useSidebar(); 
   return (
     <div className="bg-dash">
-      <div className="itens-dash">
-        <HeaderDash totalCancelados={totalCancelados} />
-        <ListDashboard setTotalCancelados={setTotalCancelados} /> 
+      <div className={`itens-dash ${isOpen ? "open" : ""}`}>
+        <ListDashboard setTotalCancelados={setTotalCancelados} />
       </div>
     </div>
   );

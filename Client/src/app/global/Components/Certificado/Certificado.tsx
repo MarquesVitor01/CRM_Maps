@@ -1,39 +1,15 @@
-import React, { FC, useEffect, useState } from "react";
+import { FC } from "react";
 import { useParams } from "react-router-dom";
 import { InfoqrMkt } from "../../../pages/Estatico/MsgMkt/Components/InfoqrMkt";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilePdf } from "@fortawesome/free-solid-svg-icons";
 import { ToastContainer } from "react-bootstrap";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "../../Config/firebase/firebaseConfig";
 import html2pdf from "html2pdf.js";
+import { useClientData } from "../../hooks/useClientData";
 
 export const Certificado: FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<any>(null);
-
-    useEffect(() => {
-      const fetchClientData = async () => {
-        try {
-          if (id) {
-            const docRef = doc(db, "vendas", id);
-            const docSnap = await getDoc(docRef);
-  
-            if (docSnap.exists()) {
-              const vendaData = docSnap.data();
-              setClientData(vendaData);
-
-            } else {
-              console.log("Venda não encontrada");
-            }
-          }
-        } catch (error) {
-          console.error("Erro ao buscar dados: ", error);
-        }
-      };
-  
-      fetchClientData();
-    }, [id]);
+  const { clientData } = useClientData(id);
 
     const downloadPDFAssinatura = () => {
       const contratoElement = document.getElementById("assinatura");

@@ -1,33 +1,11 @@
-import { doc, getDoc } from "firebase/firestore";
-import React, { useEffect, useState } from "react";
-import { db } from "../../../../global/Config/firebase/firebaseConfig";
+import React from "react";
 import { useParams } from "react-router-dom";
 import { formatCelular, formatCNPJ, formatCPF, formatFixo } from "../../../../global/utils/formatters";
+import { useClientData } from "../../../../global/hooks/useClientData";
 
 export const DadosEmpresa: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<any>(null);
-
-  useEffect(() => {
-    const fetchClientData = async () => {
-      try {
-        if (id) {
-          const docRef = doc(db, "vendas", id);
-          const docSnap = await getDoc(docRef);
-
-          if (docSnap.exists()) {
-            setClientData(docSnap.data());
-          } else {
-            console.log("Não encontrado");
-          }
-        }
-      } catch (error) {
-        console.error("Erro ao buscar os dados do cliente: ", error);
-      }
-    };
-
-    fetchClientData();
-  }, [id]);
+  const { clientData } = useClientData(id);
 
   return (
     clientData && (
@@ -91,6 +69,15 @@ export const DadosEmpresa: React.FC = () => {
               <p>
                 <strong>HORÁRIO DE FUNCIONAMENTO:</strong>{" "}
                 {clientData.horarioFuncionamento}
+              </p>
+              <p>
+                <strong>LINK DA PÁGINA:</strong>{" "}
+                <a href={clientData?.linkGoogle}>
+                  {clientData.linkGoogle
+                    ? clientData.linkGoogle.slice(0, 20) +
+                      (clientData.linkGoogle.length > 20 ? "..." : "")
+                    : "—"}
+                </a>
               </p>
             </div>
           </div>

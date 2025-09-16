@@ -1,14 +1,8 @@
 import React from "react";
+import { Client } from "../../../../global/types";
 
 interface InfoAdicionaisProps {
-  form: {
-    observacoes: string;
-    renovacaoAutomatica: string;
-    criacao: string;
-    ctdigital:string;
-    anuncio: string;
-    logotipo: string;
-  };
+  form: Client
   handleInputChange: (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement 

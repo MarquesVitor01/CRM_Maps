@@ -1,16 +1,15 @@
-import React, { useState } from "react";
-import { HeaderDash } from "./components/header-dash";
-import "../styles.css";
-import { ListDashboard } from "./components/list-dashboard";
+import React from "react";
+import "../components/styles.css";
+import { ListDashboard } from "./components/ListDashboard";
+import { useSidebar } from "../../../routes/SidebarContext";
 
 export const Cobranca = () => {
-  const [totalFinanceiros, setTotalFinanceiros] = useState(0);
-
+    const { isOpen } = useSidebar(); 
+  
   return (
     <div className="bg-dash">
-      <div className="itens-dash">
-        <HeaderDash totalFinanceiros={totalFinanceiros} />
-        <ListDashboard setTotalFinanceiros={setTotalFinanceiros} /> 
+      <div className={`itens-dash ${isOpen ? "open" : ""}`}>
+        <ListDashboard />
       </div>
     </div>
   );

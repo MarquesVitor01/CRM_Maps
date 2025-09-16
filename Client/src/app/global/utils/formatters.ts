@@ -1,3 +1,4 @@
+
 export const formatDateToBrazilian = (dateString: string) => {
   const date = new Date(dateString);
   date.setHours(date.getHours() + 3);
@@ -7,8 +8,12 @@ export const formatDateToBrazilian = (dateString: string) => {
   return `${day}/${month}/${year}`;
 };
 
-export const formatValor = (value: string): string => {
-  return value.replace(/\D/g, "").replace(/(\d)(\d{2})$/, "$1,$2");
+export const formatValor = (valor: string | number): string => {
+  const onlyNumbers = String(valor).replace(/\D/g, "");
+
+  if (onlyNumbers === "") return "0,00";
+
+  return onlyNumbers.replace(/(\d)(\d{2})$/, "$1,$2");
 };
 
 export const formatCurrency = (valor?: string | number) => {
@@ -92,3 +97,21 @@ export const formatCEP = (value: string): string => {
 
   return onlyNumbers;
 };
+
+  export const formatarTelefone = (numero: any) => {
+    if (!numero) return "";
+
+    const numeros = numero.replace(/\D/g, "");
+
+    if (numeros.length === 11) {
+      return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 7)}-${numeros.slice(
+        7
+      )}`;
+    } else if (numeros.length === 10) {
+      return `(${numeros.slice(0, 2)}) ${numeros.slice(2, 6)}-${numeros.slice(
+        6
+      )}`;
+    }
+
+    return numero;
+  };

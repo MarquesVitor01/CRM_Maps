@@ -9,21 +9,24 @@ import {
   faFileCode,
   faFileAlt,
   faClose,
-  faClock,
   faBan,
-  faUser,
   faTachometerAlt,
+  faSackDollar,
+  faLaptop,
+  faCircleCheck,
+  faTrash,
 } from "@fortawesome/free-solid-svg-icons";
 import "./navbar.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import "../ScriptNav/script";
-import ScriptNav from "../ScriptNav/script";
+import "./ScriptNav/script";
+import ScriptNav from "./ScriptNav/script";
 import { useAuth } from "../../Config/context/AuthContext";
+import { useSidebar } from "../../../routes/SidebarContext";
+import { Tooltip } from "react-tooltip";
 
 export const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [script1, setScript1] = useState(false);
   const [script2, setScript2] = useState(false);
@@ -33,17 +36,10 @@ export const Navbar = () => {
   const supervisorId = "wWLmbV9TIUemmTkcMUSAQ4xGlju2";
   const graziId = "nQwF9Uxh0lez9ETIOmP2gCgM0pf2";
 
-  const toggleSidebar = () => {
-    setIsOpen(!isOpen);
-  };
+  const { isOpen, toggleSidebar } = useSidebar();
 
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-  };
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
   const handleScriptChange = (script: string) => {
     if (script === "Script 1") {
@@ -72,43 +68,20 @@ export const Navbar = () => {
 
       <nav className={`sidebar ${isOpen ? "open" : ""}`}>
         <div className="sidebar-sticky">
-          {/* <div className="nav-perfil">
-            <Link to={"/perfil"} className="mt-2">
-              Ver Perfil, {nome}
-               <img src={avatar} alt="Foto de Perfil" /> 
-            </Link>
-            <p></p>
-          </div> */}
-          {/* <div className="nav-perfil">
-            <Link to={"/perfil"} className="mt-2">
-              <img
-                src={require("../../Assets/kaio.png")}
-                alt="Foto de Perfil"
-              />
-            </Link>
-            <p></p>
-          </div> */}
+          {isOpen ? <div className="sidebar-section">Setores</div> : ""}
           <ul className="nav options flex-column">
             <li className="nav-item">
               <Link
                 className="nav-link icon-tooltip"
-                to="/perfil"
-                data-tooltip="Perfil"
-              >
-                <FontAwesomeIcon icon={faUser} />
-                <span>Perfil</span>
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link
-                className="nav-link icon-tooltip"
                 to="/setores"
-                data-tooltip="Home"
+                data-tooltip-id="tooltip"
+                data-tooltip-content="Home"
               >
                 <FontAwesomeIcon icon={faHome} />
                 <span>Home</span>
               </Link>
             </li>
+
             {(cargo === "vendas" ||
               cargo === "supervisor" ||
               userId === adminId ||
@@ -117,30 +90,15 @@ export const Navbar = () => {
                 <Link
                   className="nav-link icon-tooltip"
                   to="/vendas"
-                  data-tooltip="Vendas"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Vendas"
                 >
                   <FontAwesomeIcon icon={faChartLine} />
                   <span>Vendas</span>
                 </Link>
               </li>
             )}
-            {/* {(cargo === "vendas" ||
-            cargo === "supervisor" ||
-              cargo === "monitoria" ||
-              cargo === "marketing" ||
-              userId === adminId ||
-              userId === graziId) && (
-              <li className="nav-item">
-                <Link
-                  className="nav-link icon-tooltip"
-                  to="/analises"
-                  data-tooltip="Análises"
-                >
-                  <FontAwesomeIcon icon={faTable} />
-                  <span>Análises</span>
-                </Link>
-              </li>
-            )} */}
+
             {cargo !== "marketing" &&
               (cargo === "vendas" ||
                 cargo === "supervisor" ||
@@ -150,9 +108,10 @@ export const Navbar = () => {
                   <Link
                     className="nav-link icon-tooltip"
                     to="/cancelados"
-                    data-tooltip="Cancelados"
+                    data-tooltip-id="tooltip"
+                    data-tooltip-content="Cancelados"
                   >
-                    <FontAwesomeIcon icon={faBan} />
+                    <FontAwesomeIcon icon={faTrash} />
                     <span>Cancelados</span>
                   </Link>
                 </li>
@@ -166,9 +125,10 @@ export const Navbar = () => {
                 <Link
                   className="nav-link icon-tooltip"
                   to="/monitoria"
-                  data-tooltip="Auditoria"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Auditoria"
                 >
-                  <FontAwesomeIcon icon={faTachometerAlt} />
+                  <FontAwesomeIcon icon={faCircleCheck} />
                   <span>Auditoria</span>
                 </Link>
               </li>
@@ -181,28 +141,16 @@ export const Navbar = () => {
               <li className="nav-item">
                 <Link
                   className="nav-link icon-tooltip"
-                  to="/novomarketing"
-                  data-tooltip="Marketing"
+                  to="/marketing"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Marketing"
                 >
-                  <FontAwesomeIcon icon={faBullhorn} />
+                  <FontAwesomeIcon icon={faLaptop} />
                   <span>Marketing</span>
                 </Link>
               </li>
             )}
-            {/* {(cargo === "posVenda" ||
-              userId === adminId ||
-              userId === supervisorId) && (
-              <li className="nav-item">
-                <Link
-                  className="nav-link icon-tooltip"
-                  to="/pos-venda"
-                  data-tooltip="Pós Venda"
-                >
-                  <FontAwesomeIcon icon={faHeadset} />
-                  <span>Pós Venda</span>
-                </Link>
-              </li>
-            )} */}
+
             {(cargo === "financeiro" ||
               cargo === "vendas" ||
               userId === adminId ||
@@ -211,13 +159,15 @@ export const Navbar = () => {
                 <Link
                   className="nav-link icon-tooltip"
                   to="/financeiro"
-                  data-tooltip="Financeiro"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Financeiro"
                 >
-                  <FontAwesomeIcon icon={faMoneyBillWave} />
+                  <FontAwesomeIcon icon={faSackDollar} />
                   <span>Financeiro</span>
                 </Link>
               </li>
             )}
+
             {(cargo === "cobranca" ||
               userId === adminId ||
               userId === supervisorId) && (
@@ -225,30 +175,25 @@ export const Navbar = () => {
                 <Link
                   className="nav-link icon-tooltip"
                   to="/cobranca"
-                  data-tooltip="Cobrança"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Cobrança"
                 >
                   <FontAwesomeIcon icon={faHandHoldingUsd} />
                   <span>Cobrança</span>
                 </Link>
               </li>
             )}
-            <li className="nav-item">
-              <Link
-                className="nav-link icon-tooltip"
-                to="https://dashboard-adm-front-end.vercel.app"
-                data-tooltip="Ponto"
-              >
-                <FontAwesomeIcon icon={faClock} />
-                <span>Ponto</span>
-              </Link>
-            </li>
           </ul>
+
+          <div className="sidebar-divider"></div>
+          {isOpen ? <div className="sidebar-section">Outros</div> : ""}
           <ul className="nav flex-column">
             {(cargo === "vendas" || userId === adminId) && (
               <li className="nav-item">
                 <button
                   className="nav-link icon-tooltip"
-                  data-tooltip="Script"
+                  data-tooltip-id="tooltip"
+                  data-tooltip-content="Script"
                   onClick={openModal}
                 >
                   <FontAwesomeIcon icon={faFileCode} />
@@ -260,7 +205,8 @@ export const Navbar = () => {
               <Link
                 className="nav-link icon-tooltip"
                 to={"/relatorio"}
-                data-tooltip="Relatório"
+                data-tooltip-id="tooltip"
+                data-tooltip-content="Relatório"
               >
                 <FontAwesomeIcon icon={faFileAlt} />
                 <span>Relatório</span>
@@ -269,6 +215,9 @@ export const Navbar = () => {
           </ul>
         </div>
       </nav>
+
+      {/* Tooltip global */}
+      <Tooltip id="tooltip" place="right" className="custom-tooltip" />
 
       <ScriptNav isOpen={isModalOpen} onClose={closeModal}>
         <button

@@ -80,7 +80,6 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
 
   useEffect(() => {
     if (!isValorPagoManuallyEdited) {
-      // Se não houver parcelas, não calculamos automaticamente
       if (!parcelas || parcelas.length === 0) return;
 
       const total = parcelas.reduce((acc, parcela) => {
@@ -127,7 +126,6 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
     const { value } = e.target;
     const onlyNumbers = value.replace(/\D/g, "");
 
-    // Atualiza o estado com o valor formatado para exibição
     setForm((prevForm) => ({
       ...prevForm,
       valorPago: formatDisplayValue(onlyNumbers),
@@ -135,7 +133,6 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
     setIsValorPagoManuallyEdited(true);
   };
 
-  // Substituir a função handleValorPagoBlur
   const handleValorPagoBlur = () => {
     if (form.valorPago) {
       setForm((prevForm) => ({
@@ -150,7 +147,7 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
 
     const formToSubmit: Form = {
       ...form,
-      valorPago: parseToPureNumber(form.valorPago), // Envia apenas números
+      valorPago: parseToPureNumber(form.valorPago), 
     };
 
     if (!form.parcelasDetalhadas || form.parcelasDetalhadas.length === 0) {
@@ -160,12 +157,10 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
     onSubmit(formToSubmit);
   };
 
-  // Atualizar o useEffect que carrega dados iniciais
   useEffect(() => {
     if (initialForm) {
       const formData = { ...initialForm };
 
-      // Converte valorPago para formato de exibição
       if (formData.valorPago) {
         formData.valorPago = formatDisplayValue(formData.valorPago);
       }
@@ -213,14 +208,6 @@ export const FinanceiroForm: React.FC<FinanceiroFormProps> = ({
               readOnly
               disabled 
             />
-            {/* <button
-              type="button"
-              className="btn btn-outline-secondary"
-              onClick={resetToParcelasSum}
-              title="Usar soma das parcelas"
-            >
-              <i className="bi bi-calculator"></i>
-            </button> */}
 
             <label htmlFor="rePagamento" className="form-label">
               O cliente realizou o pagamento?
@@ -296,9 +283,6 @@ disabled
               >
                 Sair
               </button>
-              {/* <button type="submit" className="btn btn-primary mt-4">
-                Salvar
-              </button> */}
             </div>
           </form>
         </div>

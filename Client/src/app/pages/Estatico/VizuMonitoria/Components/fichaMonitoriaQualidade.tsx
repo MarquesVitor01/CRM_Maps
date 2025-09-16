@@ -1,22 +1,8 @@
 import React from "react";
-
-interface ClientData {
-  nameInfoYes: boolean;
-  nameInfoNo: boolean;
-  mapsInfoYes: boolean;
-  mapsInfoNo: boolean;
-  infosYes: boolean;
-  infosNo: boolean;
-  optionsBuyYes: boolean;
-  optionsBuyNo: boolean;
-  confirmacaoYes: boolean;
-  confirmacaoNo: boolean;
-  nomeAutorizanteYes: boolean;
-  nomeAutorizanteNo: boolean;
-}
+import { Client } from "../../../../global/types";
 
 interface FichaMonitoriaQualidadeProps {
-  form: ClientData;
+  form: Client;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -25,43 +11,43 @@ const questions = [
     label: "Se apresenta com nome ou sobrenome?",
     yesId: "nameInfoYes",
     noId: "nameInfoNo",
-    yesChecked: (form: ClientData) => form.nameInfoYes,
-    noChecked: (form: ClientData) => form.nameInfoNo,
+    yesChecked: (form: Client) => form.nameInfoYes,
+    noChecked: (form: Client) => form.nameInfoNo,
   },
   {
     label: "Informa que somos do Grupo Maps?",
     yesId: "mapsInfoYes",
     noId: "mapsInfoNo",
-    yesChecked: (form: ClientData) => form.mapsInfoYes,
-    noChecked: (form: ClientData) => form.mapsInfoNo,
+    yesChecked: (form: Client) => form.mapsInfoYes,
+    noChecked: (form: Client) => form.mapsInfoNo,
   },
   {
     label: "Confirma com o cliente o endereço, e-mail e telefones para contato?",
     yesId: "infosYes",
     noId: "infosNo",
-    yesChecked: (form: ClientData) => form.infosYes,
-    noChecked: (form: ClientData) => form.infosNo,
+    yesChecked: (form: Client) => form.infosYes,
+    noChecked: (form: Client) => form.infosNo,
   },
   {
     label: "Informa as opções para pagamento?",
     yesId: "optionsBuyYes",
     noId: "optionsBuyNo",
-    yesChecked: (form: ClientData) => form.optionsBuyYes,
-    noChecked: (form: ClientData) => form.optionsBuyNo,
+    yesChecked: (form: Client) => form.optionsBuyYes,
+    noChecked: (form: Client) => form.optionsBuyNo,
   },
   {
     label: "Tem a confirmação do cliente?",
     yesId: "confirmacaoYes",
     noId: "confirmacaoNo",
-    yesChecked: (form: ClientData) => form.confirmacaoYes,
-    noChecked: (form: ClientData) => form.confirmacaoNo,
+    yesChecked: (form: Client) => form.confirmacaoYes,
+    noChecked: (form: Client) => form.confirmacaoNo,
   },
   {
     label: "Solicita nome e sobrenome do autorizante?",
     yesId: "nomeAutorizanteYes",
     noId: "nomeAutorizanteNo",
-    yesChecked: (form: ClientData) => form.nomeAutorizanteYes,
-    noChecked: (form: ClientData) => form.nomeAutorizanteNo,
+    yesChecked: (form: Client) => form.nomeAutorizanteYes,
+    noChecked: (form: Client) => form.nomeAutorizanteNo,
   },
 ];
 

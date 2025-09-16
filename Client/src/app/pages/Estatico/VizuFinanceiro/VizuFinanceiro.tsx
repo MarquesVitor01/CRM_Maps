@@ -1,50 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import "../styles.css";
 import { FinanceiroForm } from "./Components/FinanceiroForm";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../../global/Config/firebase/firebaseConfig";
 import { useNavigate, useParams } from "react-router-dom";
-
-interface Parcela {
-  valor: string;
-  dataVencimento: string;
-}
+import { useClientData } from "../../../global/hooks/useClientData";
+import { Parcela } from "../../../global/types";
 
 export const VizuFinanceiro: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [clientData, setClientData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const { clientData, loading } = useClientData(id);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const fetchClientData = async () => {
-      try {
-        if (id) {
-          const docRef = doc(db, "financeiros", id);
-          const docSnap = await getDoc(docRef);
-
-          if (docSnap.exists()) {
-            setClientData(docSnap.data());
-          } else {
-            console.log("Documento não encontrado");
-          }
-        }
-      } catch (error) {
-        console.error("Erro ao buscar os dados do cliente: ", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchClientData();
-  }, [id]);
 
   const handleFianceiroSubmit = async (data: any) => {
     try {
       if (id) {
         const docRef = doc(db, "financeiros", id);
         await updateDoc(docRef, data);
-        setClientData(data);
+        clientData(data);
         console.log("Dados atualizados com sucesso!");
         navigate("/financeiro");
       }

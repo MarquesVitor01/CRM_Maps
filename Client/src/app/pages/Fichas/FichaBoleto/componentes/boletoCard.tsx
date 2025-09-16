@@ -1,22 +1,12 @@
 import React from "react";
-
-interface Boleto {
-  chargeId: string;
-  barcode: string;
-  pix: string;
-  billetLink: string;
-  expireAt: string;
-  pdfLink: string;
-  status: string;
-  link: string;
-}
+import { BoletoData } from "../../../../global/types";
 
 interface BoletosGeradosProps {
-  boletoDataList: Boleto[];
+  boletoDataList: BoletoData[];
   fetchBoletoDetails: (chargeId: string) => void;
 }
 
-const BoletosGerados: React.FC<BoletosGeradosProps> = ({
+export const BoletoCard: React.FC<BoletosGeradosProps> = ({
   boletoDataList,
   fetchBoletoDetails,
 }) => {
@@ -118,5 +108,3 @@ const BoletosGerados: React.FC<BoletosGeradosProps> = ({
     </div>
   );
 };
-
-export default BoletosGerados;

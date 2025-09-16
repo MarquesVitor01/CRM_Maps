@@ -1,12 +1,7 @@
 import React from "react";
+import { Parcela } from "../../../../global/types";
 
-interface Parcela {
-  valor: string;
-  dataVencimento: string;
-  valorPago?: string;
-  dataPagamento?: string;
-  link?: string;
-}
+
 
 interface ListaDeParcelasProps {
   parcelas: Parcela[];
